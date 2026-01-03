@@ -1,0 +1,3816 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chalet Kurung Tengor | Luxury Beach Retreat</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!-- Add Leaflet CSS for map -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+        crossorigin=""/>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background-color: #ffffff;
+            color: #333333;
+            line-height: 1.6;
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+        
+        h1, h2, h3, h4 {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 400;
+            letter-spacing: 0.5px;
+        }
+        
+        /* Updated Header & Navigation - More Polished */
+        header {
+            background-color: #ffffff;
+            color: #333333;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.08);
+            border-bottom: 1px solid #f0f0f0;
+        }
+        
+        .header-top {
+            background-color: #f8f8f8;
+            padding: 8px 0;
+            font-size: 0.85rem;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        
+        .header-top-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 40px;
+        }
+        
+        .contact-info {
+            display: flex;
+            gap: 25px;
+            align-items: center;
+        }
+        
+        .contact-info span {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #666666;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+        }
+        
+        .contact-info span:hover {
+            color: #333333;
+        }
+        
+        .contact-info i {
+            font-size: 0.9rem;
+            color: #333333;
+            width: 16px;
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .social-icons a {
+            color: #666666;
+            transition: all 0.3s;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #f0f0f0;
+        }
+        
+        .social-icons a:hover {
+            color: #ffffff;
+            background-color: #333333;
+            transform: translateY(-2px);
+        }
+        
+        .header-main {
+            padding: 15px 0;
+        }
+        
+        .header-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 40px;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            min-width: 280px;
+        }
+        
+        .logo-img {
+            height: 65px;
+            width: auto;
+            border-radius: 4px;
+            object-fit: contain;
+            padding: 5px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            border: 1px solid #f0f0f0;
+            transition: all 0.3s;
+        }
+        
+        .logo:hover .logo-img {
+            transform: scale(1.05);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+        
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+            padding-right: 20px;
+            border-right: 1px solid #f0f0f0;
+        }
+        
+        .logo-text h1 {
+            font-size: 1.8rem;
+            font-weight: 400;
+            letter-spacing: 1px;
+            line-height: 1.1;
+            color: #333333;
+            margin: 0;
+        }
+        
+        .logo-text p {
+            font-size: 0.75rem;
+            opacity: 0.7;
+            margin-top: 4px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            font-family: 'Inter', sans-serif;
+            color: #666666;
+        }
+        
+        /* Improved Navigation */
+        nav {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+        }
+        
+        .nav-container {
+            display: flex;
+            align-items: center;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 0;
+            margin: 0;
+            padding: 0;
+            border-radius: 4px;
+            background-color: transparent;
+        }
+        
+        nav li {
+            position: relative;
+        }
+        
+        nav a {
+            color: #555555;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.85rem;
+            transition: all 0.3s;
+            padding: 12px 18px;
+            position: relative;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            display: block;
+            border-radius: 4px;
+            margin: 0 2px;
+        }
+        
+        nav a:hover {
+            color: #333333;
+            background-color: #f8f8f8;
+        }
+        
+        nav a.active {
+            color: #333333;
+            background-color: #f0f0f0;
+            font-weight: 600;
+        }
+        
+        nav a:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background-color: #333333;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            transition: width 0.3s;
+        }
+        
+        nav a:hover:after, nav a.active:after {
+            width: calc(100% - 36px);
+        }
+        
+        /* Dropdown Menu */
+        .has-dropdown {
+            position: relative;
+        }
+        
+        .has-dropdown > a:after {
+            content: '▾';
+            margin-left: 5px;
+            font-size: 0.8rem;
+            position: relative;
+            top: -1px;
+        }
+        
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background-color: white;
+            min-width: 220px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            border-radius: 4px;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(10px);
+            transition: all 0.3s;
+            z-index: 100;
+            border: 1px solid #f0f0f0;
+            padding: 10px 0;
+        }
+        
+        .has-dropdown:hover .dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+        
+        .dropdown-menu li {
+            width: 100%;
+        }
+        
+        .dropdown-menu a {
+            padding: 12px 20px;
+            text-transform: none;
+            letter-spacing: 0.5px;
+            font-size: 0.9rem;
+            border-radius: 0;
+            margin: 0;
+            color: #666666;
+            border-bottom: 1px solid #f8f8f8;
+        }
+        
+        .dropdown-menu a:hover {
+            background-color: #f8f8f8;
+            color: #333333;
+        }
+        
+        .dropdown-menu a:after {
+            display: none;
+        }
+        
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            min-width: 200px;
+            justify-content: flex-end;
+        }
+        
+        .cart-icon {
+            position: relative;
+            color: #333333;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 12px;
+            border-radius: 4px;
+            transition: all 0.3s;
+        }
+        
+        .cart-icon:hover {
+            background-color: #f8f8f8;
+        }
+        
+        .cart-icon i {
+            font-size: 1.2rem;
+        }
+        
+        .cart-text {
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+        
+        .cart-count {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background-color: #333333;
+            color: #ffffff;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            font-size: 0.7rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: bold;
+        }
+        
+        .book-now-btn {
+            background-color: #333333;
+            color: #ffffff;
+            padding: 12px 28px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.85rem;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            border: none;
+            cursor: pointer;
+            font-family: 'Inter', sans-serif;
+            border: 1px solid #333333;
+            white-space: nowrap;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        .book-now-btn:hover {
+            background-color: #ffffff;
+            color: #333333;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+        }
+        
+        /* Mobile Menu Toggle (for responsive) */
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: #333333;
+            cursor: pointer;
+            padding: 5px;
+        }
+        
+        /* Hero Section - Simple & Elegant */
+        .hero {
+            background: linear-gradient(rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.9)), url('https://images.unsplash.com/photo-1552733407-5d5c46c3bb3b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1600&q=80');
+            background-size: cover;
+            background-position: center;
+            height: 85vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: #333333;
+            padding: 2rem;
+            position: relative;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        
+        .hero-content {
+            max-width: 900px;
+            z-index: 2;
+        }
+        
+        .hero h2 {
+            font-size: 4.5rem;
+            margin-bottom: 1.5rem;
+            font-weight: 300;
+            letter-spacing: 2px;
+            color: #333333;
+        }
+        
+        .hero p {
+            font-size: 1.4rem;
+            margin-bottom: 2.5rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            font-weight: 300;
+            line-height: 1.8;
+            color: #666666;
+        }
+        
+        .hero-cta {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-top: 2.5rem;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background-color: #333333;
+            color: #ffffff;
+            padding: 1rem 2.5rem;
+            border-radius: 2px;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1rem;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            border: 1px solid #333333;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .cta-button.outline {
+            background-color: transparent;
+            color: #333333;
+            border: 1px solid #333333;
+        }
+        
+        .cta-button:hover {
+            background-color: #ffffff;
+            color: #333333;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        .cta-button.outline:hover {
+            background-color: #333333;
+            color: #ffffff;
+            border-color: #333333;
+        }
+        
+        /* Image Slider Section - Clean & Simple */
+        .slider-section {
+            width: 100%;
+            overflow: hidden;
+            position: relative;
+            background-color: #ffffff;
+            padding: 6rem 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        
+        .slider-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            position: relative;
+            padding: 0 2rem;
+        }
+        
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+        
+        .section-subtitle {
+            color: #888888;
+            font-size: 1rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+            font-weight: 500;
+        }
+        
+        .section-title {
+            color: #333333;
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            font-weight: 300;
+        }
+        
+        .section-divider {
+            width: 80px;
+            height: 1px;
+            background-color: #333333;
+            margin: 0 auto;
+        }
+        
+        .slider-wrapper {
+            position: relative;
+            width: 100%;
+            height: 500px;
+            overflow: hidden;
+            border-radius: 4px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+        }
+        
+        .slider {
+            display: flex;
+            transition: transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            height: 100%;
+            width: 100%;
+        }
+        
+        .slide {
+            min-width: 100%;
+            height: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .slide-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .slide:hover .slide-image {
+            transform: scale(1.05);
+        }
+        
+        .slide-content {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.7), transparent);
+            color: white;
+            padding: 2.5rem;
+            transform: translateY(0);
+            transition: transform 0.5s ease;
+        }
+        
+        .slide:hover .slide-content {
+            transform: translateY(-10px);
+        }
+        
+        .slide-title {
+            font-size: 2.2rem;
+            margin-bottom: 0.8rem;
+            font-weight: 400;
+            letter-spacing: 1px;
+        }
+        
+        .slide-description {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            margin-bottom: 1.5rem;
+            font-weight: 300;
+            max-width: 600px;
+            color: #f0f0f0;
+        }
+        
+        .slide-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background-color: transparent;
+            color: #ffffff;
+            padding: 0.7rem 1.8rem;
+            border-radius: 2px;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+            border: 1px solid #ffffff;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .slide-button:hover {
+            background-color: #ffffff;
+            color: #333333;
+            transform: translateY(-3px);
+        }
+        
+        .slider-controls {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .slider-btn {
+            background-color: rgba(255, 255, 255, 0.9);
+            color: #333333;
+            border: 1px solid #e0e0e0;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+        }
+        
+        .slider-btn:hover {
+            background-color: #333333;
+            color: #ffffff;
+            border-color: #333333;
+            transform: scale(1.1);
+        }
+        
+        .slider-dots {
+            display: flex;
+            gap: 12px;
+        }
+        
+        .slider-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: #e0e0e0;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .slider-dot.active {
+            background-color: #333333;
+            transform: scale(1.3);
+        }
+        
+        .slider-dot:hover {
+            background-color: #333333;
+        }
+        
+        /* Room Section - Updated with Image Slider */
+        .room-section {
+            max-width: 1400px;
+            margin: 6rem auto;
+            padding: 0 2rem;
+        }
+        
+        .room-section .section-title {
+            color: #333333;
+            text-align: center;
+        }
+        
+        .room-section .section-subtitle {
+            color: #888888;
+            text-align: center;
+        }
+        
+        .room-section .section-divider {
+            margin-bottom: 3rem;
+            background-color: #333333;
+        }
+        
+        .rooms-container {
+            display: flex;
+            flex-direction: column;
+            gap: 5rem;
+            margin-top: 3rem;
+        }
+        
+        .room-card {
+            background-color: white;
+            border-radius: 4px;
+            overflow: hidden;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.05);
+            display: flex;
+            max-width: 1200px;
+            margin: 0 auto;
+            transition: transform 0.4s, box-shadow 0.4s;
+            border: 1px solid #f0f0f0;
+        }
+        
+        .room-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.08);
+        }
+        
+        /* Room Image Slider Styles */
+        .room-image-slider-container {
+            width: 50%;
+            height: 500px;
+            position: relative;
+            overflow: hidden;
+            background-color: #f8f8f8;
+        }
+        
+        .room-image-slider {
+            display: flex;
+            transition: transform 0.5s ease;
+            height: 100%;
+            width: 100%;
+        }
+        
+        .room-slide {
+            min-width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #f8f8f8;
+        }
+        
+        .room-slide-image {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            display: block;
+            margin: 0 auto;
+        }
+        
+        .room-slider-controls {
+            position: absolute;
+            bottom: 20px;
+            left: 0;
+            right: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            z-index: 10;
+        }
+        
+        .room-slider-prev,
+        .room-slider-next {
+            background-color: rgba(255, 255, 255, 0.9);
+            color: #333333;
+            border: 1px solid #e0e0e0;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        .room-slider-prev:hover,
+        .room-slider-next:hover {
+            background-color: #333333;
+            color: #ffffff;
+            border-color: #333333;
+            transform: scale(1.1);
+        }
+        
+        .room-slider-dots {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .room-slider-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.6);
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .room-slider-dot.active {
+            background-color: #ffffff;
+            transform: scale(1.2);
+        }
+        
+        .image-counter {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background-color: rgba(0, 0, 0, 0.7);
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            z-index: 10;
+        }
+        
+        .room-content {
+            width: 50%;
+            padding: 3rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        .room-title {
+            font-size: 2.2rem;
+            color: #333333;
+            margin-bottom: 1rem;
+            font-weight: 400;
+        }
+        
+        .room-price {
+            font-size: 1.8rem;
+            color: #333333;
+            font-weight: 500;
+            margin-bottom: 1.5rem;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .room-price span {
+            font-size: 1rem;
+            color: #666;
+            font-weight: normal;
+        }
+        
+        .room-features {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .feature {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            color: #666666;
+            font-size: 0.95rem;
+        }
+        
+        .feature i {
+            color: #333333;
+            font-size: 1.1rem;
+        }
+        
+        .room-description {
+            color: #666666;
+            margin-bottom: 2rem;
+            font-size: 1.05rem;
+            line-height: 1.7;
+        }
+        
+        .book-button {
+            background-color: #333333;
+            color: white;
+            border: none;
+            padding: 1rem 2.2rem;
+            border-radius: 2px;
+            font-weight: 500;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            font-family: 'Inter', sans-serif;
+            align-self: flex-start;
+            border: 1px solid #333333;
+        }
+        
+        .book-button:hover {
+            background-color: #ffffff;
+            color: #333333;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* Amenities Section - Clean & Simple */
+        .amenities-section {
+            background-color: #f8f8f8;
+            padding: 6rem 0;
+            border-top: 1px solid #f0f0f0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        
+        .amenities-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        
+        .amenities-section .section-title {
+            color: #333333;
+        }
+        
+        .amenities-section .section-subtitle {
+            color: #888888;
+        }
+        
+        .amenities-section .section-divider {
+            background-color: #333333;
+        }
+        
+        .amenities-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2.5rem;
+            margin-top: 3rem;
+        }
+        
+        .amenity-card {
+            background-color: white;
+            padding: 2.5rem 2rem;
+            text-align: center;
+            border-radius: 4px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.03);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 1px solid #f0f0f0;
+        }
+        
+        .amenity-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.05);
+            border-color: #333333;
+        }
+        
+        .amenity-icon {
+            font-size: 2.5rem;
+            color: #333333;
+            margin-bottom: 1.5rem;
+        }
+        
+        .amenity-card h4 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #333333;
+        }
+        
+        .amenity-card p {
+            color: #666666;
+            font-size: 0.95rem;
+        }
+        
+        /* FAQ Section - Clean & Simple */
+        .faq-section {
+            max-width: 1400px;
+            margin: 6rem auto;
+            padding: 0 2rem;
+        }
+        
+        .faq-section .section-title {
+            color: #333333;
+            text-align: center;
+        }
+        
+        .faq-section .section-subtitle {
+            color: #888888;
+            text-align: center;
+        }
+        
+        .faq-section .section-divider {
+            background-color: #333333;
+        }
+        
+        .faq-container {
+            background-color: white;
+            border-radius: 4px;
+            padding: 3rem;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.05);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 3rem;
+            margin-top: 3rem;
+            border: 1px solid #f0f0f0;
+        }
+        
+        .faq-details {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .faq-title {
+            font-size: 1.8rem;
+            color: #333333;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .faq-list {
+            list-style: none;
+        }
+        
+        .faq-list li {
+            padding: 1.2rem 0;
+            border-bottom: 1px solid #f0f0f0;
+            display: flex;
+            justify-content: space-between;
+            transition: background-color 0.3s;
+        }
+        
+        .faq-list li:hover {
+            background-color: #f8f8f8;
+            padding-left: 10px;
+            padding-right: 10px;
+            margin-left: -10px;
+            margin-right: -10px;
+        }
+        
+        .faq-list li:last-child {
+            border-bottom: none;
+        }
+        
+        .faq-term {
+            font-weight: 500;
+            color: #333333;
+        }
+        
+        .faq-def {
+            color: #666666;
+            text-align: right;
+        }
+        
+        .more-details {
+            flex: 1;
+            min-width: 300px;
+            background-color: #f8f8f8;
+            border-radius: 4px;
+            padding: 2.5rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            border: 1px solid #f0f0f0;
+        }
+        
+        .more-details p {
+            margin-bottom: 1.2rem;
+            color: #666666;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+        
+        .more-details p:before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #333333;
+            font-weight: bold;
+        }
+        
+        .highlight {
+            color: #333333;
+            font-weight: 500;
+        }
+        
+        /* Location & Map Section - Hotel Style */
+        .location-section {
+            background-color: #ffffff;
+            padding: 6rem 0;
+            border-top: 1px solid #f0f0f0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        
+        .location-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        
+        .location-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            margin-top: 3rem;
+        }
+        
+        @media (max-width: 992px) {
+            .location-grid {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+        }
+        
+        .location-info {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+        
+        .location-card {
+            background-color: #f8f8f8;
+            padding: 2rem;
+            border-radius: 4px;
+            border: 1px solid #f0f0f0;
+            transition: transform 0.3s, border-color 0.3s;
+        }
+        
+        .location-card:hover {
+            transform: translateY(-5px);
+            border-color: #333333;
+        }
+        
+        .location-card h4 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #333333;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .location-card h4 i {
+            color: #333333;
+        }
+        
+        .location-card p {
+            color: #666666;
+            margin-bottom: 0.5rem;
+            line-height: 1.6;
+        }
+        
+        .location-card .highlight {
+            color: #333333;
+            font-weight: 600;
+        }
+        
+        .location-directions {
+            margin-top: 1rem;
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .direction-btn {
+            background-color: #333333;
+            color: #ffffff;
+            padding: 0.8rem 1.5rem;
+            border-radius: 2px;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+            border: 1px solid #333333;
+            font-family: 'Inter', sans-serif;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .direction-btn.outline {
+            background-color: transparent;
+            color: #333333;
+        }
+        
+        .direction-btn:hover {
+            background-color: #ffffff;
+            color: #333333;
+            transform: translateY(-3px);
+        }
+        
+        .direction-btn.outline:hover {
+            background-color: #333333;
+            color: #ffffff;
+        }
+        
+        /* Map Container */
+        .map-container {
+            height: 500px;
+            border-radius: 4px;
+            overflow: hidden;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.05);
+            border: 1px solid #f0f0f0;
+        }
+        
+        #hotel-map {
+            width: 100%;
+            height: 100%;
+            border-radius: 4px;
+        }
+        
+        /* Custom Map Marker */
+        .custom-marker {
+            background-color: #333333;
+            color: white;
+            padding: 8px 12px;
+            border-radius: 4px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            border: 2px solid white;
+        }
+        
+        /* Footer - Clean & Simple */
+        footer {
+            background-color: #f8f8f8;
+            color: #666666;
+            padding: 5rem 0 2rem;
+            margin-top: 3rem;
+            border-top: 1px solid #f0f0f0;
+        }
+        
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            padding: 0 2rem;
+        }
+        
+        .footer-logo-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .footer-logo-img {
+            height: 60px;
+            width: auto;
+            border-radius: 4px;
+            object-fit: contain;
+            background-color: white;
+            padding: 4px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            border: 1px solid #f0f0f0;
+        }
+        
+        .footer-logo-text h3 {
+            font-size: 1.5rem;
+            color: #333333;
+            font-weight: 400;
+            margin-bottom: 5px;
+        }
+        
+        .footer-logo-text p {
+            font-size: 0.8rem;
+            color: #666666;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+        
+        .footer-column h3 {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            color: #333333;
+            font-weight: 400;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-column h3:after {
+            content: '';
+            position: absolute;
+            width: 50px;
+            height: 1px;
+            background-color: #333333;
+            bottom: 0;
+            left: 0;
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 1rem;
+        }
+        
+        .footer-links a {
+            color: #666666;
+            text-decoration: none;
+            transition: color 0.3s;
+            font-size: 0.95rem;
+        }
+        
+        .footer-links a:hover {
+            color: #333333;
+            padding-left: 5px;
+        }
+        
+        .footer-contact-info {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 1.5rem;
+            color: #666666;
+            font-size: 0.95rem;
+        }
+        
+        .footer-contact-info i {
+            color: #333333;
+            margin-top: 3px;
+        }
+        
+        .newsletter-form {
+            margin-top: 1.5rem;
+        }
+        
+        .newsletter-form p {
+            margin-bottom: 1rem;
+            color: #666666;
+            font-size: 0.95rem;
+        }
+        
+        .newsletter-input {
+            display: flex;
+            margin-top: 1rem;
+        }
+        
+        .newsletter-input input {
+            flex: 1;
+            padding: 12px 15px;
+            border: 1px solid #e0e0e0;
+            background-color: white;
+            color: #333333;
+            font-family: 'Inter', sans-serif;
+            border-right: none;
+        }
+        
+        .newsletter-input button {
+            background-color: #333333;
+            color: #ffffff;
+            border: none;
+            padding: 0 20px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: background-color 0.3s;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .newsletter-input button:hover {
+            background-color: #222222;
+        }
+        
+        .copyright {
+            text-align: center;
+            margin-top: 5rem;
+            padding-top: 2rem;
+            border-top: 1px solid #e0e0e0;
+            color: #888888;
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive Design for Navbar */
+        @media (max-width: 1200px) {
+            .header-container {
+                padding: 0 30px;
+            }
+            
+            .logo {
+                min-width: 250px;
+            }
+            
+            nav a {
+                padding: 10px 15px;
+                font-size: 0.8rem;
+            }
+            
+            .book-now-btn {
+                padding: 10px 22px;
+            }
+        }
+        
+        @media (max-width: 992px) {
+            .header-container {
+                flex-wrap: wrap;
+                padding: 10px 20px;
+            }
+            
+            .logo {
+                order: 1;
+                min-width: auto;
+            }
+            
+            .menu-toggle {
+                display: block;
+                order: 3;
+            }
+            
+            .header-right {
+                order: 2;
+                min-width: auto;
+            }
+            
+            nav {
+                order: 4;
+                width: 100%;
+                margin-top: 15px;
+                display: none;
+            }
+            
+            nav.active {
+                display: block;
+            }
+            
+            .nav-container {
+                width: 100%;
+            }
+            
+            nav ul {
+                flex-direction: column;
+                width: 100%;
+                background-color: white;
+                border: 1px solid #f0f0f0;
+                border-radius: 4px;
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+                padding: 10px 0;
+            }
+            
+            nav a {
+                padding: 15px 20px;
+                border-radius: 0;
+                margin: 0;
+                border-bottom: 1px solid #f8f8f8;
+            }
+            
+            nav a:after {
+                display: none;
+            }
+            
+            .dropdown-menu {
+                position: static;
+                box-shadow: none;
+                border: none;
+                padding-left: 20px;
+                opacity: 1;
+                visibility: visible;
+                transform: none;
+                display: none;
+            }
+            
+            .dropdown-menu.active {
+                display: block;
+            }
+            
+            .header-top-content {
+                padding: 0 20px;
+            }
+            
+            .contact-info {
+                flex-direction: column;
+                gap: 10px;
+                align-items: flex-start;
+            }
+            
+            .social-icons {
+                gap: 10px;
+            }
+            
+            /* Responsive adjustments for room slider */
+            .room-card {
+                flex-direction: column;
+            }
+            
+            .room-image-slider-container {
+                width: 100%;
+                height: 350px;
+            }
+            
+            .room-content {
+                width: 100%;
+            }
+            
+            .room-slider-controls {
+                bottom: 15px;
+            }
+            
+            .room-slider-prev,
+            .room-slider-next {
+                width: 35px;
+                height: 35px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header-top {
+                display: none;
+            }
+            
+            .header-container {
+                padding: 10px 15px;
+            }
+            
+            .logo-text h1 {
+                font-size: 1.5rem;
+            }
+            
+            .logo-img {
+                height: 50px;
+            }
+            
+            .book-now-btn {
+                padding: 8px 18px;
+                font-size: 0.8rem;
+            }
+            
+            .cart-text {
+                display: none;
+            }
+            
+            .hero h2 {
+                font-size: 2.8rem;
+            }
+            
+            .hero p {
+                font-size: 1.2rem;
+            }
+            
+            .hero-cta {
+                flex-direction: column;
+                align-items: center;
+                gap: 15px;
+            }
+            
+            .slider-wrapper {
+                height: 400px;
+            }
+            
+            .slide-title {
+                font-size: 1.8rem;
+            }
+            
+            .section-title {
+                font-size: 2.5rem;
+            }
+            
+            .faq-container {
+                padding: 2rem;
+            }
+            
+            .logo-text h1 {
+                font-size: 1.8rem;
+            }
+            
+            .map-container {
+                height: 400px;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .slider-wrapper {
+                height: 300px;
+            }
+            
+            .slide-content {
+                padding: 1.5rem;
+            }
+            
+            .slide-title {
+                font-size: 1.5rem;
+            }
+            
+            .slide-description {
+                font-size: 1rem;
+            }
+            
+            .hero h2 {
+                font-size: 2.2rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+            
+            .room-content {
+                padding: 2rem;
+            }
+            
+            .room-title {
+                font-size: 1.8rem;
+            }
+            
+            .room-features {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .map-container {
+                height: 300px;
+            }
+            
+            .location-directions {
+                flex-direction: column;
+            }
+            
+            .logo {
+                flex-direction: column;
+                text-align: center;
+                border-right: none;
+            }
+            
+            .logo-text {
+                border-right: none;
+                padding-right: 0;
+            }
+            
+            .logo-img {
+                height: 50px;
+            }
+            
+            /* Room slider mobile adjustments */
+            .room-image-slider-container {
+                height: 300px;
+            }
+            
+            .room-slider-controls {
+                bottom: 10px;
+                gap: 15px;
+            }
+            
+            .room-slider-prev,
+            .room-slider-next {
+                width: 30px;
+                height: 30px;
+            }
+            
+            .image-counter {
+                top: 10px;
+                right: 10px;
+                font-size: 0.75rem;
+                padding: 3px 8px;
+            }
+        }
+        
+        /* Animation for page load */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .fade-in {
+            animation: fadeInUp 0.8s ease forwards;
+        }
+        
+        /* Booking Modal - Clean & Simple */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal-content {
+            background-color: white;
+            padding: 3rem;
+            max-width: 600px;
+            width: 90%;
+            border-radius: 4px;
+            position: relative;
+            border: 1px solid #f0f0f0;
+        }
+        
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #333333;
+        }
+        
+        .modal-title {
+            margin-bottom: 2rem;
+            color: #333333;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: #333333;
+        }
+        
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #e0e0e0;
+            border-radius: 2px;
+            font-family: 'Inter', sans-serif;
+            transition: border-color 0.3s;
+        }
+        
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: #333333;
+        }
+        
+        .modal-submit {
+            background-color: #333333;
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 2px;
+            font-weight: 500;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 1rem;
+            transition: background-color 0.3s;
+            font-family: 'Inter', sans-serif;
+            border: 1px solid #333333;
+        }
+        
+        .modal-submit:hover {
+            background-color: #ffffff;
+            color: #333333;
+        }
+        
+        /* Fallback logo styling */
+        .logo-fallback {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #f0f0f0;
+            color: #333333;
+            font-weight: bold;
+            border-radius: 4px;
+            height: 70px;
+            width: 70px;
+            font-size: 1.2rem;
+            text-align: center;
+            padding: 10px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* Simple hover effects */
+        .simple-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .simple-hover:hover {
+            transform: translateY(-5px);
+        }
+        
+        /* Room Type Badge */
+        .room-type-badge {
+            display: inline-block;
+            background-color: #333333;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        /* ============================================== */
+/* MOBILE OPTIMIZATION ADDITIONS - NO CODE REMOVED */
+/* ============================================== */
+
+/* Mobile-First Touch Optimization */
+@media (max-width: 768px) {
+    /* Improve touch targets for mobile */
+    .cta-button, .slide-button, .book-button, .direction-btn {
+        min-height: 50px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 15px 25px;
+        font-size: 1rem;
+    }
+    
+    /* Better spacing for mobile */
+    .hero {
+        height: 70vh;
+        padding: 1rem;
+    }
+    
+    .hero h2 {
+        font-size: 2.2rem;
+        line-height: 1.2;
+        margin-bottom: 1rem;
+    }
+    
+    .hero p {
+        font-size: 1.1rem;
+        margin-bottom: 2rem;
+    }
+    
+    .hero-cta {
+        flex-direction: column;
+        gap: 15px;
+        width: 100%;
+        max-width: 300px;
+        margin: 0 auto;
+    }
+    
+    /* Improve slider for mobile */
+    .slider-wrapper {
+        height: 350px;
+        border-radius: 10px;
+    }
+    
+    .slide-content {
+        padding: 1.5rem;
+        background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
+    }
+    
+    .slide-title {
+        font-size: 1.6rem;
+        margin-bottom: 0.5rem;
+    }
+    
+    .slide-description {
+        font-size: 0.95rem;
+        line-height: 1.5;
+        -webkit-line-clamp: 2;
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+    
+    /* Room cards mobile optimization */
+    .room-card {
+        margin: 2rem auto;
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+    }
+    
+    .room-image-slider-container {
+        height: 280px;
+    }
+    
+    .room-slide-image {
+        object-fit: cover;
+    }
+    
+    .room-content {
+        padding: 1.5rem;
+    }
+    
+    .room-title {
+        font-size: 1.5rem;
+        line-height: 1.3;
+    }
+    
+    .room-price {
+        font-size: 1.4rem;
+        margin-bottom: 1rem;
+    }
+    
+    .room-features {
+        gap: 0.8rem;
+        margin-bottom: 1.5rem;
+    }
+    
+    .feature {
+        font-size: 0.9rem;
+        padding: 5px 0;
+    }
+    
+    .room-description {
+        font-size: 0.95rem;
+        line-height: 1.6;
+        margin-bottom: 1.5rem;
+    }
+    
+    /* Amenities grid mobile */
+    .amenities-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+    
+    .amenity-card {
+        padding: 1.5rem;
+    }
+    
+    /* FAQ mobile optimization */
+    .faq-container {
+        padding: 1.5rem;
+        flex-direction: column;
+        gap: 2rem;
+    }
+    
+    .faq-title {
+        font-size: 1.3rem;
+    }
+    
+    .faq-list li {
+        padding: 1rem 0;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    .faq-term {
+        margin-bottom: 0.3rem;
+        font-size: 0.95rem;
+    }
+    
+    .faq-def {
+        text-align: left;
+        font-size: 0.9rem;
+        color: #666;
+    }
+    
+    /* Location section mobile */
+    .location-grid {
+        gap: 2rem;
+    }
+    
+    .map-container {
+        height: 300px;
+        border-radius: 10px;
+    }
+    
+    .location-card {
+        padding: 1.5rem;
+    }
+    
+    .location-directions {
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    /* Footer mobile optimization */
+    .footer-content {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+    
+    .footer-column {
+        margin-bottom: 2rem;
+    }
+    
+    .footer-logo-container {
+        flex-direction: column;
+        text-align: center;
+        gap: 1rem;
+    }
+    
+    .newsletter-input {
+        flex-direction: column;
+    }
+    
+    .newsletter-input input,
+    .newsletter-input button {
+        width: 100%;
+        text-align: center;
+    }
+    
+    /* Modal mobile optimization */
+    .modal-content {
+        width: 95%;
+        padding: 2rem 1.5rem;
+        margin: 1rem;
+        max-height: 90vh;
+        overflow-y: auto;
+    }
+    
+    .modal-title {
+        font-size: 1.5rem;
+        margin-bottom: 1.5rem;
+    }
+    
+    .form-group input,
+    .form-group select {
+        padding: 15px;
+        font-size: 1rem;
+    }
+    
+    /* Prevent text from being too small */
+    body {
+        font-size: 16px;
+        -webkit-text-size-adjust: 100%;
+    }
+    
+    /* Better section spacing for mobile */
+    .slider-section,
+    .amenities-section,
+    .location-section,
+    .faq-section,
+    .room-section {
+        padding: 3rem 1rem;
+    }
+    
+    .section-title {
+        font-size: 2rem;
+        line-height: 1.2;
+        margin-bottom: 1rem;
+    }
+    
+    .section-subtitle {
+        font-size: 0.9rem;
+        letter-spacing: 2px;
+        margin-bottom: 0.5rem;
+    }
+    
+    /* Header mobile optimization */
+    .header-container {
+        padding: 10px;
+    }
+    
+    .logo {
+        min-width: auto;
+        gap: 10px;
+    }
+    
+    .logo-img {
+        height: 45px;
+    }
+    
+    .logo-text h1 {
+        font-size: 1.1rem;
+        line-height: 1.2;
+    }
+    
+    .book-now-btn {
+        padding: 10px 15px;
+        font-size: 0.8rem;
+    }
+    
+    /* Mobile navigation improvements */
+    nav ul {
+        padding: 10px 0;
+    }
+    
+    nav a {
+        padding: 15px 20px;
+        font-size: 0.95rem;
+        border-bottom: 1px solid #f0f0f0;
+    }
+    
+    .dropdown-menu a {
+        padding-left: 40px;
+        font-size: 0.9rem;
+    }
+}
+
+/* Extra small mobile devices */
+@media (max-width: 480px) {
+    .hero h2 {
+        font-size: 1.8rem;
+    }
+    
+    .hero p {
+        font-size: 1rem;
+    }
+    
+    .slider-wrapper {
+        height: 280px;
+    }
+    
+    .slide-title {
+        font-size: 1.3rem;
+    }
+    
+    .slide-description {
+        font-size: 0.85rem;
+    }
+    
+    .room-image-slider-container {
+        height: 250px;
+    }
+    
+    .room-title {
+        font-size: 1.3rem;
+    }
+    
+    .room-price {
+        font-size: 1.3rem;
+    }
+    
+    .section-title {
+        font-size: 1.8rem;
+    }
+}
+
+/* Tablet optimization (768px - 992px) */
+@media (min-width: 768px) and (max-width: 992px) {
+    .hero h2 {
+        font-size: 3rem;
+    }
+    
+    .room-card {
+        flex-direction: row;
+        max-width: 100%;
+    }
+    
+    .room-image-slider-container {
+        width: 45%;
+        height: 350px;
+    }
+    
+    .room-content {
+        width: 55%;
+        padding: 2rem;
+    }
+    
+    .amenities-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .footer-content {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Large mobile devices (576px - 768px) */
+@media (min-width: 576px) and (max-width: 768px) {
+    .hero h2 {
+        font-size: 2.5rem;
+    }
+    
+    .hero-cta {
+        flex-direction: row;
+        flex-wrap: wrap;
+        max-width: 500px;
+    }
+    
+    .cta-button {
+        width: calc(50% - 10px);
+    }
+    
+    .amenities-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Fix for iOS Safari 100vh issue */
+@supports (-webkit-touch-callout: none) {
+    .hero {
+        height: -webkit-fill-available;
+        min-height: 70vh;
+    }
+}
+
+/* Prevent image dragging on mobile */
+img {
+    -webkit-user-drag: none;
+    -khtml-user-drag: none;
+    -moz-user-drag: none;
+    -o-user-drag: none;
+    user-drag: none;
+}
+
+/* Smooth scrolling for iOS */
+html {
+    -webkit-overflow-scrolling: touch;
+}
+
+/* Remove tap highlight on mobile */
+a, button {
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* Improve form elements on mobile */
+input, select, textarea {
+    font-size: 16px; /* Prevent zoom on focus in iOS */
+}
+
+/* Better mobile menu animation */
+nav {
+    transition: transform 0.3s ease-in-out;
+}
+
+nav.active {
+    transform: translateX(0);
+}
+
+/* Mobile-optimized slider dots */
+.slider-dot, .room-slider-dot {
+    width: 10px;
+    height: 10px;
+    margin: 0 4px;
+}
+
+/* Improve room slider controls for mobile */
+.room-slider-controls {
+    bottom: 15px;
+    gap: 15px;
+}
+
+.room-slider-prev,
+.room-slider-next {
+    width: 35px;
+    height: 35px;
+    background-color: rgba(255, 255, 255, 0.9);
+}
+
+/* Mobile booking button optimization */
+.book-button {
+    width: 100%;
+    text-align: center;
+    margin-top: 1rem;
+}
+
+/* Better spacing for room features on mobile */
+.room-features {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+@media (max-width: 480px) {
+    .room-features {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Mobile footer contact info */
+.footer-contact-info {
+    align-items: flex-start;
+    margin-bottom: 1rem;
+}
+
+/* Mobile map adjustments */
+.leaflet-control-zoom {
+    display: none; /* Hide zoom controls on small screens */
+}
+
+/* Mobile modal form improvements */
+.modal-submit {
+    height: 50px;
+    font-size: 1rem;
+}
+
+/* Mobile section headers */
+.section-header {
+    padding: 0 1rem;
+}
+
+/* Mobile image optimization */
+.slide-image, .room-slide-image {
+    image-rendering: -webkit-optimize-contrast;
+    image-rendering: crisp-edges;
+}
+
+/* Mobile text readability */
+p, li, span {
+    line-height: 1.6;
+    letter-spacing: 0.01em;
+}
+
+/* Mobile navigation active state */
+nav a.active {
+    background-color: #f0f0f0;
+    color: #333;
+    font-weight: 600;
+}
+    </style>
+</head>
+<body>
+    <!-- Updated Header & Navigation -->
+    <header>
+        <div class="header-top">
+            <div class="header-top-content">
+                <div class="contact-info">
+                    <span><i class="fas fa-phone"></i> +60 12-909 7591</span>
+                    <span><i class="fas fa-envelope"></i> chaletkurungtengar@gmail.com</span>
+                </div>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-tripadvisor"></i></a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="header-main">
+            <div class="header-container">
+                <div class="logo">
+                    <img src="images/OIP.jpg" alt="Chalet Kurung Tengor Logo" class="logo-img" id="chalet-logo">
+                    <div class="logo-text">
+                        <h1>Chalet Kurung Tengar</h1>
+                    </div>
+                </div>
+                
+                <button class="menu-toggle" id="menu-toggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+                
+                <nav id="main-nav">
+                    <div class="nav-container">
+                        <ul>
+                            <li><a href="#" class="active">HOME</a></li>
+                            <li class="has-dropdown">
+                                <a href="#rooms">ROOMS & SUITES</a>
+                                <ul class="dropdown-menu">
+                                    <li><a href="#queen-room">Standard Queen Room</a></li>
+                                    <li><a href="#seaview-queen">Seaview Queen</a></li>
+                                    <li><a href="#seaview-triple">Seaview Triple Room</a></li>
+                                    <li><a href="#standard-triple">Standard Triple Room</a></li>
+                                    <li><a href="#standard-family">Standard Family Room</a></li>
+                                    <li><a href="#superior-seaview">Superior Seaview Room</a></li>
+                                    <li><a href="#seaview-family">Seaview Family Room</a></li>
+                                </ul>
+                            </li>
+                            <li><a href="#activities">ACTIVITIES</a></li>
+                            <li><a href="#dining">DINING</a></li>
+                            <li><a href="#gallery">GALLERY</a></li>
+                            <li><a href="#group-booking">GROUP BOOKING</a></li>
+                            <li><a href="#contact">CONTACT</a></li>
+                        </ul>
+                    </div>
+                </nav>
+                
+                <div class="header-right">
+                    <button class="book-now-btn" id="book-now-header">BOOK NOW</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content fade-in">
+            <h2>Accommodation Chalet by the Kuala Perlis Beach.</h2>
+            <p>Managed by Chalet Kurung Tengor.</p>
+            <div class="hero-cta">
+                <a href="#" class="cta-button">BOOK YOUR STAY</a>
+                <a href="#" class="cta-button outline">EXPLORE EXPERIENCES</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Image Slider Section -->
+    <section class="slider-section" id="activities">
+        <div class="slider-container">
+            <div class="section-header">
+                <p class="section-subtitle">Chalet Kurung Tengar</p>
+                <h2 class="section-title">Our Exquisite Accommodations</h2>
+                <div class="section-divider"></div>
+            </div>
+            
+            <div class="slider-wrapper">
+                <div class="slider" id="image-slider">
+                    <!-- Slide 1 -->
+                    <div class="slide">
+                        <img src="images/steambot.png" class="slide-image">
+                        <div class="slide-content">
+                            <h3 class="slide-title">STEAMBOAT SET</h3>
+                            <p class="slide-description">Enjoy our authentic steamboat sets - perfect for sharing with family and friends in our cozy beachside setting.</p>
+                            <a href="#" class="slide-button">CHECK DETAILS ></a>
+                        </div>
+                    </div>
+                    
+                    <!-- Slide 2 -->
+                    <div class="slide">
+                        <img src="images/gameroom.png" class="slide-image">
+                        <div class="slide-content">
+                            <h3 class="slide-title">ENTERTAINMENT ROOM</h3>
+                            <p class="slide-description">Ps4 - Pool table -hockey table - Pingpong.</p>
+                            <a href="#" class="slide-button">CHECK DETAILS ></a>
+                        </div>
+                    </div>
+                    
+                    <!-- Slide 3 -->
+                    <div class="slide">
+                        <img src="images/jeda laut.png" class="slide-image">
+                        <div class="slide-content">
+                            <h3 class="slide-title">JEDA SEA</h3>
+                            <p class="slide-description">Indulge in our JEDA SEA dining experience - fresh seafood, warm hospitality, and stunning sunset views over Kuala Perlis.</p>
+                            <a href="#" class="slide-button">CHECK DETAILS ></a>
+                        </div>
+                    </div>
+                    
+                    <!-- Slide 4 -->
+                    <div class="slide">
+                        <img src="images/buggy.png" class="slide-image">
+                        <div class="slide-content">
+                            <h3 class="slide-title">BUGGY RENTAL</h3>
+                            <p class="slide-description">"Explore Kuala Perlis with our buggy rental service - convenient, fun, and perfect for beachside adventures.</p>
+                            <a href="#" class="slide-button">CHECK DETAILS ></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="slider-controls">
+                <button class="slider-btn prev-btn" id="prev-slide">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                
+                <div class="slider-dots" id="slider-dots">
+                    <!-- Dots will be generated by JavaScript -->
+                </div>
+                
+                <button class="slider-btn next-btn" id="next-slide">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Room Section with Image Slider -->
+    <section class="room-section" id="rooms">
+        <div class="section-header">
+            <p class="section-subtitle">Featured Accommodation</p>
+            <h2 class="section-title">Our Chalet Rooms & Suites</h2>
+            <div class="section-divider"></div>
+        </div>
+        
+        <div class="rooms-container">
+            <!-- Queen Bed Room with Image Slider -->
+            <div class="room-card fade-in" id="queen-room">
+                <div class="room-image-slider-container">
+                    <div class="room-image-slider" id="queen-room-slider">
+                        <!-- Slide 1 -->
+                        <div class="room-slide">
+                            <img src="images/queenbed.png" alt="Standard Queen Room" class="room-slide-image">
+                        </div>
+                        <!-- Slide 2 -->
+                        <div class="room-slide">
+                            <img src="images/queenbed1'.png" alt="Standard Queen Room Interior" class="room-slide-image">
+                        </div>
+                        <!-- Slide 3 -->
+                        <div class="room-slide">
+                            <img src="images/queenbed2.png" alt="Standard Queen Room Bathroom" class="room-slide-image">
+                        </div>
+                        <div class="room-slide">
+                            <img src="images/queenbed3.png" alt="Standard Queen Room View" class="room-slide-image">
+                        </div>
+                         <div class="room-slide">
+                            <img src="images/queenbed4.png" alt="Standard Queen Room View" class="room-slide-image">
+                        </div>
+                         <div class="room-slide">
+                            <img src="images/queenbed5.png" alt="Standard Queen Room View" class="room-slide-image">
+                        </div>
+                    </div>
+                    
+                    <!-- Room Slider Controls -->
+                    <div class="room-slider-controls">
+                        <button class="room-slider-prev" data-room="queen">
+                            <i class="fas fa-chevron-left"></i>
+                        </button>
+                        <div class="room-slider-dots" id="queen-room-dots">
+                            <!-- Dots will be generated by JavaScript -->
+                        </div>
+                        <button class="room-slider-next" data-room="queen">
+                            <i class="fas fa-chevron-right"></i>
+                        </button>
+                    </div>
+                    
+                    <!-- Image Counter -->
+                    <div class="image-counter">
+                        <span id="queen-current-image">1</span> / <span id="queen-total-images">6</span>
+                    </div>
+                </div>
+                
+                <div class="room-content">
+                    <h3 class="room-title">Standard Queen Room</h3>
+                    <div class="room-price">From MYR 129.00 <span>per night</span></div>
+                    
+                    <div class="room-features">
+                        <div class="feature">
+                            <i class="fas fa-bed"></i>
+                            <span>1 Queen Bed</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-tv"></i>
+                            <span>TV</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-wifi"></i>
+                            <span>Free WiFi</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-shower"></i>
+                            <span>Private Bathroom</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-utensils"></i>
+                            <span>Kettle Available</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-concierge-bell"></i>
+                            <span>Toiletries Provided</span>
+                        </div>
+                    </div>
+                    
+                    <p class="room-description">
+                        Our cozy Standard Queen Room located on the upper floor offers a comfortable retreat with all essential amenities. Perfect for couples or solo travelers seeking a peaceful stay. Enjoy modern comforts including a flat-screen TV, high-speed WiFi, and complimentary toiletries.
+                    </p>
+                    
+                    <button class="book-button" data-room-type="queen">Book This Room</button>
+                </div>
+            </div>
+            
+            <!-- Seaview Queen Room -->
+            <div class="room-card fade-in" id="seaview-queen">
+                <div class="room-image-slider-container">
+                    <div class="room-image-slider" id="seaview-room-slider">
+                         <!-- Slide 1 -->
+                        <div class="room-slide">
+                            <img src="images/SVW1.png" class="room-slide-image">
+                        </div>
+                        <div class="room-slide">
+                            <img src="images/SVW2.png" class="room-slide-image">
+                        </div>
+                        <div class="room-slide">
+                            <img src="images/SVW3.png" class="room-slide-image">
+                        </div>
+                        <div class="room-slide">
+                            <img src="images/SVW4.png" class="room-slide-image">
+                        </div>
+                        <div class="room-slide">
+                            <img src="images/SVW5.png" class="room-slide-image">
+                        </div>
+                        <div class="room-slide">
+                            <img src="images/SVW6.png" class="room-slide-image">
+                        </div>
+                        <div class="room-slide">
+                            <img src="images/SVW7.png" class="room-slide-image">
+                        </div>
+                        <div class="room-slide">
+                            <img src="images/SVW8.png" class="room-slide-image">
+                        </div>
+                    </div>
+                    
+                    <!-- Room Slider Controls -->
+                    <div class="room-slider-controls">
+                        <button class="room-slider-prev" data-room="seaview">
+                            <i class="fas fa-chevron-left"></i>
+                        </button>
+                        <div class="room-slider-dots" id="seaview-room-dots"></div>
+                        <button class="room-slider-next" data-room="seaview">
+                            <i class="fas fa-chevron-right"></i>
+                        </button>
+                    </div>
+                    
+                    <!-- Image Counter -->
+                    <div class="image-counter">
+                        <span id="seaview-current-image">1</span> / <span id="seaview-total-images">8</span>
+                    </div>
+                </div>
+                
+                <div class="room-content">
+                    <h3 class="room-title">Seaview Queen <span style="font-size:14px;">(Tingkat Atas Sahaja)</span></h3>
+                    <div class="room-price">MYR 169.00 <span>per night</span></div>
+                    
+                    <div class="room-features">
+                        <div class="feature">
+                            <i class="fas fa-bed"></i>
+                            <span>1 Queen Bed</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-tv"></i>
+                            <span>Smart TV</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-wifi"></i>
+                            <span>Free WiFi</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-water"></i>
+                            <span>Mineral Water</span>
+                        </div>
+                    </div>
+                    
+                    <p class="room-description">
+                        Enjoy a relaxing stay in our Seaview Queen Room located on the upper floor only. 
+                        Featuring a comfortable queen-sized bed, Smart TV, and complimentary amenities, 
+                        this room is ideal for couples or solo travellers looking for comfort with a beautiful sea view.
+                    </p>
+                    
+                    <button class="book-button" data-room-type="seaview">Book This Room</button>
+                </div>
+            </div>
+            
+            <!-- Seaview Triple Room -->
+            <div class="room-card fade-in" id="seaview-triple">
+                <div class="room-image-slider-container">
+                    <div class="room-image-slider" id="triple-room-slider">
+                        <div class="room-slide">
+                            <img src="images/SVWT1.png" class="room-slide-image">
+                        </div>
+                        <div class="room-slide">
+                            <img src="images/SVWT2.png" class="room-slide-image">
+                        </div>
+                        <div class="room-slide">
+                            <img src="images/SVWT3.png" class="room-slide-image">
+                        </div>
+                        <div class="room-slide">
+                            <img src="images/SVWT4.png" class="room-slide-image">
+                        </div>
+                        <div class="room-slide">
+                            <img src="images/SVWT5.png" class="room-slide-image">
+                        </div>
+                        <div class="room-slide">
+                            <img src="images/SVWT6.png" class="room-slide-image">
+                        </div>
+                    </div>
+                    
+                    <!-- Slider Controls -->
+                    <div class="room-slider-controls">
+                        <button class="room-slider-prev" data-room="triple">
+                            <i class="fas fa-chevron-left"></i>
+                        </button>
+                        <div class="room-slider-dots" id="triple-room-dots"></div>
+                        <button class="room-slider-next" data-room="triple">
+                            <i class="fas fa-chevron-right"></i>
+                        </button>
+                    </div>
+                    
+                    <!-- Image Counter -->
+                    <div class="image-counter">
+                        <span id="triple-current-image">1</span> / <span id="triple-total-images">6</span>
+                    </div>
+                </div>
+                
+                <div class="room-content">
+                    <h3 class="room-title">Seaview Triple Room</h3>
+                    <div class="room-price">MYR 219.00 <span>per night</span></div>
+                    
+                    <div class="room-features">
+                        <div class="feature">
+                            <i class="fas fa-bed"></i>
+                            <span>1 Queen Bed</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-bed"></i>
+                            <span>1 Single Bed</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-water"></i>
+                            <span>Seaview</span>
+                        </div>
+                    </div>
+                    
+                    <p class="room-description">
+                        Our Seaview Triple Room is ideal for small families or groups of three.
+                        Featuring one queen bed and one single bed, this room offers a comfortable
+                        stay with a beautiful sea view—perfect for relaxing mornings and peaceful evenings.
+                    </p>
+                    
+                    <button class="book-button" data-room-type="triple">Book This Room</button>
+                </div>
+            </div>
+            
+            <!-- Standard Triple Room -->
+            <div class="room-card fade-in" id="standard-triple">
+                <div class="room-image-slider-container">
+                    <div class="room-image-slider" id="standard-room-slider">
+                        <div class="room-slide">
+                            <img src="images/STD1.png" class="room-slide-image">
+                        </div>
+                        <div class="room-slide">
+                            <img src="images/STD2.png" class="room-slide-image">
+                        </div>
+                        <div class="room-slide">
+                            <img src="images/STD3.png" class="room-slide-image">
+                        </div>
+                        <div class="room-slide">
+                            <img src="images/STD4.png" class="room-slide-image">
+                        </div>
+                        <div class="room-slide">
+                            <img src="images/STD5.png" class="room-slide-image">
+                        </div>
+                        <div class="room-slide">
+                            <img src="images/STD6.png" class="room-slide-image">
+                        </div>
+                    </div>
+                    
+                    <!-- Slider Controls -->
+                    <div class="room-slider-controls">
+                        <button class="room-slider-prev" data-room="standard">
+                            <i class="fas fa-chevron-left"></i>
+                        </button>
+                        <div class="room-slider-dots" id="standard-room-dots"></div>
+                        <button class="room-slider-next" data-room="standard">
+                            <i class="fas fa-chevron-right"></i>
+                        </button>
+                    </div>
+                    
+                    <!-- Image Counter -->
+                    <div class="image-counter">
+                        <span id="standard-current-image">1</span> / <span id="standard-total-images">6</span>
+                    </div>
+                </div>
+                
+                <div class="room-content">
+                    <h3 class="room-title">Standard Triple Room</h3>
+                    <div class="room-price">MYR 179.00 <span>per night</span></div>
+                    
+                    <div class="room-features">
+                        <div class="feature">
+                            <i class="fas fa-bed"></i>
+                            <span>1 Queen Bed</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-bed"></i>
+                            <span>1 Single Bed</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-ban"></i>
+                            <span>No Seaview</span>
+                        </div>
+                    </div>
+                    
+                    <p class="room-description">
+                        Our Standard Triple Room is perfect for guests who need extra sleeping space
+                        at an affordable rate. Featuring one queen bed and one single bed, this room
+                        offers comfort and practicality without a seaview—ideal for short stays or
+                        budget-conscious travellers.
+                    </p>
+                    
+                    <button class="book-button" data-room-type="standard">Book This Room</button>
+                </div>
+            </div>
+
+            <!-- Standard Family Room -->
+            <div class="room-card fade-in" id="standard-family">
+                <div class="room-image-slider-container">
+                    <div class="room-image-slider" id="family-room-slider">
+                        <div class="room-slide">
+                            <img src="images/SF1.png" class="room-slide-image">
+                        </div>
+                        <div class="room-slide">
+                            <img src="images/SF2.png" class="room-slide-image">
+                        </div>
+                        <div class="room-slide">
+                            <img src="images/SF3.png" class="room-slide-image">
+                        </div>
+                        <div class="room-slide">
+                            <img src="images/SF4.png" class="room-slide-image">
+                        </div>
+                        <div class="room-slide">
+                            <img src="images/SF5.png" class="room-slide-image">
+                        </div>
+                        <div class="room-slide">
+                            <img src="images/SF6.png" class="room-slide-image">
+                        </div>
+                        <div class="room-slide">
+                            <img src="images/SF7.png" class="room-slide-image">
+                        </div>
+                        <div class="room-slide">
+                            <img src="images/SF8.png" class="room-slide-image">
+                        </div>
+                        <div class="room-slide">
+                            <img src="images/SF9.png" class="room-slide-image">
+                        </div>
+                        <div class="room-slide">
+                            <img src="images/SF10.png" class="room-slide-image">
+                        </div>
+                    </div>
+                    
+                    <!-- Slider Controls -->
+                    <div class="room-slider-controls">
+                        <button class="room-slider-prev" data-room="family">
+                            <i class="fas fa-chevron-left"></i>
+                        </button>
+                        <div class="room-slider-dots" id="family-room-dots"></div>
+                        <button class="room-slider-next" data-room="family">
+                            <i class="fas fa-chevron-right"></i>
+                        </button>
+                    </div>
+                    
+                    <!-- Image Counter -->
+                    <div class="image-counter">
+                        <span id="family-current-image">1</span> / <span id="family-total-images">10</span>
+                    </div>
+                </div>
+                
+                <div class="room-content">
+                    <h3 class="room-title">Standard Family Room</h3>
+                    <div class="room-price">MYR 189.00 <span>per night</span></div>
+                    
+                    <div class="room-features">
+                        <div class="feature">
+                            <i class="fas fa-user-friends"></i>
+                            <span>4 pax</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-bed"></i>
+                            <span>1 Queen Bed</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-bed"></i>
+                            <span>1 Pullout Bed</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-building"></i>
+                            <span>City View</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-tv"></i>
+                            <span>Smart TV</span>
+                        </div>
+                    </div>
+                    
+                    <p class="room-description">
+                        Perfect for families or groups of up to 4 people, our Standard Family Room offers spacious 
+                        accommodation with one queen bed and one pullout bed. Enjoy the city view from your room, 
+                        stay entertained with a Smart TV, and relax with complimentary amenities.
+                    </p>
+                    
+                    <button class="book-button" data-room-type="family">Book This Room</button>
+                </div>
+            </div>
+
+            <!-- Superior Seaview Room -->
+            <div class="room-card fade-in" id="superior-seaview">
+                <div class="room-image-slider-container">
+                    <div class="room-image-slider" id="superior-room-slider">
+                        <div class="room-slide">
+                            <img src="images/SR1.png" class="room-slide-image">
+                        </div>
+                        <div class="room-slide">
+                            <img src="images/SR2.png" class="room-slide-image">
+                        </div>
+                        <div class="room-slide">
+                            <img src="images/SR3.png" class="room-slide-image">
+                        </div>
+                        <div class="room-slide">
+                            <img src="images/SR4.png" class="room-slide-image">
+                        </div>
+                    </div>
+                    
+                    <!-- Slider Controls -->
+                    <div class="room-slider-controls">
+                        <button class="room-slider-prev" data-room="superior">
+                            <i class="fas fa-chevron-left"></i>
+                        </button>
+                        <div class="room-slider-dots" id="superior-room-dots"></div>
+                        <button class="room-slider-next" data-room="superior">
+                            <i class="fas fa-chevron-right"></i>
+                        </button>
+                    </div>
+                    
+                    <!-- Image Counter -->
+                    <div class="image-counter">
+                        <span id="superior-current-image">1</span> / <span id="superior-total-images">4</span>
+                    </div>
+                </div>
+                
+                <div class="room-content">
+                    <h3 class="room-title">SUPERIOR SEAVIEW ROOM</h3>
+                    <div class="room-price">MYR 184.00 <span>per night</span></div>
+                    
+                    <div class="room-features">
+                        <div class="feature">
+                            <i class="fas fa-bed"></i>
+                            <span>1 Queen Bed</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-tv"></i>
+                            <span>Smart TV</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-wifi"></i>
+                            <span>WiFi</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-tint"></i>
+                            <span>Mineral Water</span>
+                        </div>
+                    </div>
+                    
+                    <div style="margin: 1.5rem 0; padding: 1.2rem; background-color: #f8f8f8; border-radius: 4px; border-left: 4px solid #333;">
+                        <h4 style="font-family: 'Inter', sans-serif; font-weight: 600; color: #333; margin-bottom: 0.8rem; display: flex; align-items: center; gap: 8px;">
+                            <i class="fas fa-plus-circle"></i> Fasiliti Tambahan:
+                        </h4>
+                        <div style="display: flex; flex-wrap: wrap; gap: 1rem;">
+                            <div style="display: flex; align-items: center; gap: 8px; color: #666;">
+                                <i class="fas fa-snowflake" style="color: #333;"></i>
+                                <span>Peti Sejuk</span>
+                            </div>
+                            <div style="display: flex; align-items: center; gap: 8px; color: #666;">
+                                <i class="fas fa-chair" style="color: #333;"></i>
+                                <span>Kerusi Batu</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <p class="room-description">
+                        Experience premium comfort in our Superior Seaview Room, featuring a comfortable queen bed 
+                        and breathtaking sea views. Enjoy modern amenities including Smart TV, WiFi, and convenient 
+                        facilities like a refrigerator and stone chair, perfect for a relaxing stay by the sea.
+                    </p>
+                    
+                    <button class="book-button" data-room-type="superior">Book This Room</button>
+                </div>
+            </div>
+            
+            <!-- Seaview Family Room -->
+            <div class="room-card fade-in" id="seaview-family">
+                <div class="room-image-slider-container">
+                    <div class="room-image-slider" id="seaview-family-slider">
+                        <div class="room-slide">
+                            <img src="images/SF1.png" class="room-slide-image">
+                        </div>
+                        <div class="room-slide">
+                            <img src="images/SF2.png" class="room-slide-image">
+                        </div>
+                        <div class="room-slide">
+                            <img src="images/SF3.png" class="room-slide-image">
+                        </div>
+                        <div class="room-slide">
+                            <img src="images/SF4.png" class="room-slide-image">
+                        </div>
+                        <div class="room-slide">
+                            <img src="images/SF5.png" class="room-slide-image">
+                        </div>
+                        <div class="room-slide">
+                            <img src="images/SF6.png" class="room-slide-image">
+                        </div>
+                        <div class="room-slide">
+                            <img src="images/SF7.png" class="room-slide-image">
+                        </div>
+                        <div class="room-slide">
+                            <img src="images/SF8.png" class="room-slide-image">
+                        </div>
+                        <div class="room-slide">
+                            <img src="images/SF9.png" class="room-slide-image">
+                        </div>
+                        <div class="room-slide">
+                            <img src="images/SF10.png" class="room-slide-image">
+                        </div>
+                    </div>
+                    
+                    <!-- Slider Controls -->
+                    <div class="room-slider-controls">
+                        <button class="room-slider-prev" data-room="seaview-family">
+                            <i class="fas fa-chevron-left"></i>
+                        </button>
+                        <div class="room-slider-dots" id="seaview-family-dots"></div>
+                        <button class="room-slider-next" data-room="seaview-family">
+                            <i class="fas fa-chevron-right"></i>
+                        </button>
+                    </div>
+                    
+                    <!-- Image Counter -->
+                    <div class="image-counter">
+                        <span id="seaview-family-current-image">1</span> / <span id="seaview-family-total-images">10</span>
+                    </div>
+                </div>
+                
+                <div class="room-content">
+                    <h3 class="room-title">Seaview Family Room</h3>
+                    <div class="room-price">MYR 249.00 <span>per night</span></div>
+                    
+                    <div class="room-features">
+                        <div class="feature">
+                            <i class="fas fa-user-friends"></i>
+                            <span>4 pax</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-bed"></i>
+                            <span>1 Queen Bed</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-bed"></i>
+                            <span>1 Pull Out Bed</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-water"></i>
+                            <span>Seaview</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-tv"></i>
+                            <span>Smart TV</span>
+                        </div>
+                    </div>
+                    
+                    <p class="room-description">
+                        Perfect for families seeking a memorable seaside getaway, our Seaview Family Room accommodates 
+                        up to 4 people comfortably with one queen bed and one pull out bed. Enjoy breathtaking sea views 
+                        from your room while staying entertained with a Smart TV.
+                    </p>
+                    
+                    <button class="book-button" data-room-type="seaview-family">Book This Room</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Amenities Section -->
+    <section class="amenities-section" id="gallery">
+        <div class="amenities-container">
+            <div class="section-header">
+                <p class="section-subtitle">Our Facilities</p>
+                <h2 class="section-title">Chalet Amenities</h2>
+                <div class="section-divider"></div>
+            </div>
+            
+            <div class="amenities-grid fade-in">
+                <div class="amenity-card">
+                    <div class="amenity-icon">
+                        <i class="fas fa-wifi"></i>
+                    </div>
+                    <h4>Free WiFi</h4>
+                    <p>High-speed internet access throughout the property</p>
+                </div>
+                
+                <div class="amenity-card">
+                    <div class="amenity-icon">
+                        <i class="fas fa-swimming-pool"></i>
+                    </div>
+                    <h4>Beach Access</h4>
+                    <p>Direct access to Kuala Perlis beach with stunning views</p>
+                </div>
+                
+                <div class="amenity-card">
+                    <div class="amenity-icon">
+                        <i class="fas fa-utensils"></i>
+                    </div>
+                    <h4>Dining Options</h4>
+                    <p>Steamboat sets and seafood dining experiences</p>
+                </div>
+                
+                <div class="amenity-card">
+                    <div class="amenity-icon">
+                        <i class="fas fa-gamepad"></i>
+                    </div>
+                    <h4>Entertainment</h4>
+                    <p>PS4, pool table, hockey table, and ping pong</p>
+                </div>
+                
+                <div class="amenity-card">
+                    <div class="amenity-icon">
+                        <i class="fas fa-car"></i>
+                    </div>
+                    <h4>Buggy Rental</h4>
+                    <p>Explore the area with our convenient buggy service</p>
+                </div>
+                
+                <div class="amenity-card">
+                    <div class="amenity-icon">
+                        <i class="fas fa-parking"></i>
+                    </div>
+                    <h4>Free Parking</h4>
+                    <p>Ample parking space available for all guests</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Location & Map Section -->
+    <section class="location-section" id="contact">
+        <div class="location-container">
+            <div class="section-header">
+                <p class="section-subtitle">Find Us</p>
+                <h2 class="section-title">Location & Directions</h2>
+                <div class="section-divider"></div>
+            </div>
+            
+            <div class="location-grid fade-in">
+                <div class="location-info">
+                    <div class="location-card">
+                        <h4><i class="fas fa-map-marker-alt"></i> Our Address</h4>
+                        <p><span class="highlight">Chalet Kurung Tengar</span></p>
+                        <p>Kuala Perlis Beach Area</p>
+                        <p>Perlis, Malaysia</p>
+                        <p>Postal Code: 02000</p>
+                    </div>
+                    
+                    <div class="location-card">
+                        <h4><i class="fas fa-clock"></i> Getting Here</h4>
+                        <p><span class="highlight">From Kuala Perlis Town:</span> 10 minutes drive</p>
+                        <p><span class="highlight">From Kangar City:</span> 25 minutes drive</p>
+                        <p><span class="highlight">From Alor Setar Airport:</span> 45 minutes drive</p>
+                        <p><span class="highlight">From Penang Island:</span> 2 hours drive</p>
+                        
+                        <div class="location-directions">
+                            <a href="https://maps.google.com/?q=Chalet+Kurung+Tengar+Kuala+Perlis" target="_blank" class="direction-btn">
+                                <i class="fas fa-map-marked-alt"></i> Open in Maps
+                            </a>
+                            <a href="#" class="direction-btn outline" id="get-directions">
+                                <i class="fas fa-directions"></i> Get Directions
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <div class="location-card">
+                        <h4><i class="fas fa-car"></i> Parking & Transport</h4>
+                        <p><span class="highlight">Free Parking:</span> Available on-site for all guests</p>
+                        <p><span class="highlight">Valet Service:</span> Available upon request</p>
+                        <p><span class="highlight">Airport Transfer:</span> Can be arranged</p>
+                        <p><span class="highlight">Car Rental:</span> Partner services available</p>
+                    </div>
+                </div>
+                
+                <div class="map-container">
+                    <div id="hotel-map"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq-section" id="group-booking">
+        <div class="section-header">
+            <p class="section-subtitle">Information</p>
+            <h2 class="section-title">Frequently Asked Questions</h2>
+            <div class="section-divider"></div>
+        </div>
+        
+        <div class="faq-container fade-in">
+            <div class="faq-details">
+                <h3 class="faq-title"><i class="fas fa-info-circle"></i> Booking Details</h3>
+                <ul class="faq-list">
+                    <li>
+                        <span class="faq-term">Check-in</span>
+                        <span class="faq-def">3:00 PM</span>
+                    </li>
+                    <li>
+                        <span class="faq-term">Check-out</span>
+                        <span class="faq-def">12:00 PM</span>
+                    </li>
+                    <li>
+                        <span class="faq-term">Check-in Deposit</span>
+                        <span class="faq-def">RM 100</span>
+                    </li>
+                    <li>
+                        <span class="faq-term">Adult</span>
+                        <span class="faq-def">13 y/o and above</span>
+                    </li>
+                    <li>
+                        <span class="faq-term">Child</span>
+                        <span class="faq-def">12 y/o and below</span>
+                    </li>
+                </ul>
+            </div>
+            
+            <div class="more-details">
+                <h3 class="faq-title"><i class="fas fa-star"></i> Important Information</h3>
+                <p><span class="highlight">Free cancellation</span> up to 7 days before check-in</p>
+                <p><span class="highlight">Complimentary breakfast</span> for all guests</p>
+                <p><span class="highlight">Free WiFi</span> available throughout the property</p>
+                <p><span class="highlight">Parking space</span> provided for each chalet</p>
+                <p><span class="highlight">Pet-friendly</span> upon request with additional fee</p>
+                <p><span class="highlight">24/7 security</span> for your peace of mind</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-column">
+                <div class="footer-logo-container">
+                    <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=100&q=80" alt="Chalet Kurung Tengor Logo" class="footer-logo-img" id="footer-logo">
+                    <div class="footer-logo-text">
+                        <h3>Chalet Kurung Tengar</h3>
+                        <p>Luxury Beach Retreat</p>
+                    </div>
+                </div>
+                
+                <p>Experience luxury amidst the breathtaking landscapes of Kuala Perlis. A sanctuary where nature meets refined comfort.</p>
+                
+                <div class="footer-contact-info">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span>Kuala Perlis Beach Area<br>Perlis, Malaysia</span>
+                </div>
+                <div class="footer-contact-info">
+                    <i class="fas fa-phone"></i>
+                    <span>+60 12-909 7591</span>
+                </div>
+                <div class="footer-contact-info">
+                    <i class="fas fa-envelope"></i>
+                    <span>chaletkurungtengar@gmail.com</span>
+                </div>
+                
+                <div class="newsletter-form">
+                    <p>Subscribe to our newsletter for exclusive offers</p>
+                    <div class="newsletter-input">
+                        <input type="email" placeholder="Your email address">
+                        <button type="submit">JOIN</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-column">
+                <h3>Quick Links</h3>
+                <ul class="footer-links">
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#queen-room">Standard Queen Room</a></li>
+                    <li><a href="#seaview-queen">Seaview Queen</a></li>
+                    <li><a href="#seaview-triple">Seaview Triple Room</a></li>
+                    <li><a href="#standard-triple">Standard Triple Room</a></li>
+                    <li><a href="#standard-family">Standard Family Room</a></li>
+                    <li><a href="#superior-seaview">Superior Seaview Room</a></li>
+                    <li><a href="#seaview-family">Seaview Family Room</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-column">
+                <h3>Activities</h3>
+                <ul class="footer-links">
+                    <li><a href="#activities">Steamboat Dining</a></li>
+                    <li><a href="#activities">Entertainment Room</a></li>
+                    <li><a href="#activities">Seafood Experience</a></li>
+                    <li><a href="#activities">Buggy Adventures</a></li>
+                    <li><a href="#activities">Beach Activities</a></li>
+                    <li><a href="#activities">Sunset Watching</a></li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="copyright">
+            <p>&copy; 2023 Chalet Kurung Tengor. All rights reserved. | Luxury Beach Retreat</p>
+        </div>
+    </footer>
+
+    <!-- Booking Modal -->
+    <div class="modal" id="booking-modal">
+        <div class="modal-content">
+            <button class="modal-close" id="modal-close">&times;</button>
+            <h3 class="modal-title">Reservation Request</h3>
+            <form id="booking-form">
+                <div class="form-group">
+                    <label for="check-in">Check-in Date</label>
+                    <input type="date" id="check-in" required>
+                </div>
+                <div class="form-group">
+                    <label for="check-out">Check-out Date</label>
+                    <input type="date" id="check-out" required>
+                </div>
+                <div class="form-group">
+                    <label for="guests">Number of Guests</label>
+                    <select id="guests" required>
+                        <option value="1">1 Guest</option>
+                        <option value="2" selected>2 Guests</option>
+                        <option value="3">3 Guests</option>
+                        <option value="4">4 Guests</option>
+                        <option value="5">5 Guests</option>
+                        <option value="6">6 Guests</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="room-type">Room Type</label>
+                    <select id="room-type" required>
+                        <option value="queen">Standard Queen Room</option>
+                        <option value="seaview">Seaview Queen</option>
+                        <option value="triple">Seaview Triple Room</option>
+                        <option value="standard">Standard Triple Room</option>
+                        <option value="family">Standard Family Room</option>
+                        <option value="superior">Superior Seaview Room</option>
+                        <option value="seaview-family">Seaview Family Room</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="name">Full Name</label>
+                    <input type="text" id="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" required>
+                </div>
+                <button type="submit" class="modal-submit">SUBMIT RESERVATION REQUEST</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Add Leaflet JS library -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+        crossorigin=""></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Mobile menu toggle functionality
+            const menuToggle = document.getElementById('menu-toggle');
+            const mainNav = document.getElementById('main-nav');
+            const dropdowns = document.querySelectorAll('.has-dropdown');
+            
+            menuToggle.addEventListener('click', function() {
+                mainNav.classList.toggle('active');
+                this.innerHTML = mainNav.classList.contains('active') ? 
+                    '<i class="fas fa-times"></i>' : '<i class="fas fa-bars"></i>';
+            });
+            
+            // Mobile dropdown functionality
+            dropdowns.forEach(dropdown => {
+                const link = dropdown.querySelector('a');
+                const menu = dropdown.querySelector('.dropdown-menu');
+                
+                link.addEventListener('click', function(e) {
+                    if (window.innerWidth <= 992) {
+                        e.preventDefault();
+                        menu.classList.toggle('active');
+                    }
+                });
+            });
+            
+            // Close menu when clicking outside on mobile
+            document.addEventListener('click', function(e) {
+                if (window.innerWidth <= 992 && mainNav.classList.contains('active')) {
+                    if (!e.target.closest('#main-nav') && !e.target.closest('#menu-toggle')) {
+                        mainNav.classList.remove('active');
+                        menuToggle.innerHTML = '<i class="fas fa-bars"></i>';
+                    }
+                }
+            });
+            
+            // Main Image Slider Functionality
+            const slider = document.getElementById('image-slider');
+            const slides = document.querySelectorAll('.slider .slide');
+            const prevBtn = document.getElementById('prev-slide');
+            const nextBtn = document.getElementById('next-slide');
+            const dotsContainer = document.getElementById('slider-dots');
+            
+            let currentSlide = 0;
+            const totalSlides = slides.length;
+            
+            // Create dots for each slide
+            slides.forEach((_, index) => {
+                const dot = document.createElement('button');
+                dot.classList.add('slider-dot');
+                if (index === 0) dot.classList.add('active');
+                dot.setAttribute('data-slide', index);
+                dotsContainer.appendChild(dot);
+            });
+            
+            const dots = document.querySelectorAll('.slider-dot');
+            
+            // Function to update slider position
+            function updateSlider() {
+                slider.style.transform = `translateX(-${currentSlide * 100}%)`;
+                
+                // Update active dot
+                dots.forEach((dot, index) => {
+                    if (index === currentSlide) {
+                        dot.classList.add('active');
+                    } else {
+                        dot.classList.remove('active');
+                    }
+                });
+            }
+            
+            // Next slide function
+            function nextSlide() {
+                currentSlide = (currentSlide + 1) % totalSlides;
+                updateSlider();
+            }
+            
+            // Previous slide function
+            function prevSlide() {
+                currentSlide = (currentSlide - 1 + totalSlides) % totalSlides;
+                updateSlider();
+            }
+            
+            // Auto slide every 5 seconds
+            let slideInterval = setInterval(nextSlide, 5000);
+            
+            // Reset interval on user interaction
+            function resetInterval() {
+                clearInterval(slideInterval);
+                slideInterval = setInterval(nextSlide, 5000);
+            }
+            
+            // Event listeners for buttons
+            nextBtn.addEventListener('click', () => {
+                nextSlide();
+                resetInterval();
+            });
+            
+            prevBtn.addEventListener('click', () => {
+                prevSlide();
+                resetInterval();
+            });
+            
+            // Event listeners for dots
+            dots.forEach(dot => {
+                dot.addEventListener('click', () => {
+                    currentSlide = parseInt(dot.getAttribute('data-slide'));
+                    updateSlider();
+                    resetInterval();
+                });
+            });
+            
+            // Initialize main slider
+            updateSlider();
+            
+            // Room Image Slider Functionality - ENHANCED VERSION
+            class RoomSlider {
+                constructor(roomType) {
+                    this.roomType = roomType;
+                    this.slider = document.getElementById(`${roomType}-room-slider`);
+                    this.slides = this.slider ? this.slider.querySelectorAll('.room-slide') : [];
+                    this.currentSlide = 0;
+                    this.totalSlides = this.slides.length;
+                    
+                    // Initialize slider if it exists
+                    if (this.slider && this.slides.length > 0) {
+                        this.init();
+                    }
+                }
+                
+                init() {
+                    // Get DOM elements
+                    this.currentImageSpan = document.getElementById(`${this.roomType}-current-image`);
+                    this.totalImagesSpan = document.getElementById(`${this.roomType}-total-images`);
+                    this.dotsContainer = document.getElementById(`${this.roomType}-room-dots`);
+                    this.nextBtn = document.querySelector(`.room-slider-next[data-room="${this.roomType}"]`);
+                    this.prevBtn = document.querySelector(`.room-slider-prev[data-room="${this.roomType}"]`);
+                    
+                    // Update total images count
+                    if (this.totalImagesSpan) {
+                        this.totalImagesSpan.textContent = this.totalSlides;
+                    }
+                    
+                    // Create dots
+                    this.createDots();
+                    
+                    // Set up event listeners
+                    this.setupEventListeners();
+                    
+                    // Initialize auto slide
+                    this.startAutoSlide();
+                    
+                    // Update initial state
+                    this.updateSlider();
+                }
+                
+                createDots() {
+                    if (!this.dotsContainer) return;
+                    
+                    // Clear existing dots
+                    this.dotsContainer.innerHTML = '';
+                    
+                    // Create new dots
+                    for (let i = 0; i < this.totalSlides; i++) {
+                        const dot = document.createElement('button');
+                        dot.classList.add('room-slider-dot');
+                        if (i === 0) dot.classList.add('active');
+                        dot.setAttribute('data-room-slide', i);
+                        dot.setAttribute('data-room-type', this.roomType);
+                        this.dotsContainer.appendChild(dot);
+                    }
+                    
+                    this.dots = this.dotsContainer.querySelectorAll('.room-slider-dot');
+                }
+                
+                setupEventListeners() {
+                    // Next button
+                    if (this.nextBtn) {
+                        this.nextBtn.addEventListener('click', () => {
+                            this.next();
+                            this.resetAutoSlide();
+                        });
+                    }
+                    
+                    // Previous button
+                    if (this.prevBtn) {
+                        this.prevBtn.addEventListener('click', () => {
+                            this.prev();
+                            this.resetAutoSlide();
+                        });
+                    }
+                    
+                    // Dots
+                    if (this.dots) {
+                        this.dots.forEach(dot => {
+                            dot.addEventListener('click', () => {
+                                const slideIndex = parseInt(dot.getAttribute('data-room-slide'));
+                                this.goToSlide(slideIndex);
+                                this.resetAutoSlide();
+                            });
+                        });
+                    }
+                }
+                
+                updateSlider() {
+                    // Update slider position
+                    if (this.slider) {
+                        this.slider.style.transform = `translateX(-${this.currentSlide * 100}%)`;
+                    }
+                    
+                    // Update active dot
+                    if (this.dots) {
+                        this.dots.forEach((dot, index) => {
+                            if (index === this.currentSlide) {
+                                dot.classList.add('active');
+                            } else {
+                                dot.classList.remove('active');
+                            }
+                        });
+                    }
+                    
+                    // Update image counter
+                    if (this.currentImageSpan) {
+                        this.currentImageSpan.textContent = this.currentSlide + 1;
+                    }
+                }
+                
+                next() {
+                    this.currentSlide = (this.currentSlide + 1) % this.totalSlides;
+                    this.updateSlider();
+                }
+                
+                prev() {
+                    this.currentSlide = (this.currentSlide - 1 + this.totalSlides) % this.totalSlides;
+                    this.updateSlider();
+                }
+                
+                goToSlide(index) {
+                    if (index >= 0 && index < this.totalSlides) {
+                        this.currentSlide = index;
+                        this.updateSlider();
+                    }
+                }
+                
+                startAutoSlide() {
+                    this.autoSlideInterval = setInterval(() => {
+                        this.next();
+                    }, 6000);
+                }
+                
+                resetAutoSlide() {
+                    clearInterval(this.autoSlideInterval);
+                    this.startAutoSlide();
+                }
+            }
+
+            // Initialize all room sliders
+            const roomTypes = ['queen', 'seaview', 'triple', 'standard', 'family', 'superior', 'seaview-family'];
+            const roomSliders = {};
+
+            roomTypes.forEach(roomType => {
+                roomSliders[roomType] = new RoomSlider(roomType);
+            });
+                        
+            // Initialize Map
+            function initializeMap() {
+                // Coordinates for Kuala Perlis, Malaysia (approximate)
+                const hotelLat = 6.3955;
+                const hotelLng = 100.1300;
+                
+                // Create map centered on hotel location
+                const map = L.map('hotel-map').setView([hotelLat, hotelLng], 15);
+                
+                // Add OpenStreetMap tiles
+                L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                    attribution: '© OpenStreetMap contributors',
+                    maxZoom: 19,
+                }).addTo(map);
+                
+                // Create a custom icon for the hotel marker
+                const hotelIcon = L.divIcon({
+                    className: 'custom-marker',
+                    html: '<i class="fas fa-hotel"></i> Chalet Kurung Tengar',
+                    iconSize: [200, 40],
+                    iconAnchor: [100, 20]
+                });
+                
+                // Add marker for the hotel
+                const marker = L.marker([hotelLat, hotelLng], { icon: hotelIcon }).addTo(map);
+                
+                // Add popup with hotel info
+                marker.bindPopup(`
+                    <div style="padding: 10px;">
+                        <h3 style="margin: 0 0 10px 0; color: #333;">Chalet Kurung Tengar</h3>
+                        <p style="margin: 0 0 5px 0; color: #666;">Kuala Perlis Beach Area</p>
+                        <p style="margin: 0 0 10px 0; color: #666;">Perlis, Malaysia</p>
+                        <a href="https://maps.google.com/?q=${hotelLat},${hotelLng}" target="_blank" 
+                           style="color: #333; text-decoration: none; font-weight: 600; display: inline-block; margin-top: 5px;">
+                           <i class="fas fa-directions"></i> Get Directions
+                        </a>
+                    </div>
+                `).openPopup();
+                
+                // Add circle to highlight hotel area
+                L.circle([hotelLat, hotelLng], {
+                    color: '#333333',
+                    fillColor: '#333',
+                    fillOpacity: 0.1,
+                    radius: 100
+                }).addTo(map);
+                
+                // Add click event for "Get Directions" button
+                document.getElementById('get-directions').addEventListener('click', function(e) {
+                    e.preventDefault();
+                    // Open Google Maps with hotel location
+                    window.open(`https://www.google.com/maps/dir/?api=1&destination=${hotelLat},${hotelLng}&travelmode=driving`, '_blank');
+                });
+            }
+            
+            // Initialize the map once the page is loaded
+            initializeMap();
+            
+            // Booking Modal Functionality
+            const bookingModal = document.getElementById('booking-modal');
+            const bookNowButtons = document.querySelectorAll('.book-now-btn, #book-now-header, .cta-button, .book-button');
+            const modalClose = document.getElementById('modal-close');
+            
+            // Open modal when any book now button is clicked
+            bookNowButtons.forEach(button => {
+                button.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    // Set room type based on button data
+                    const roomType = this.getAttribute('data-room-type');
+                    if (roomType) {
+                        const roomSelect = document.getElementById('room-type');
+                        const optionMap = {
+                            'queen': 'Standard Queen Room',
+                            'seaview': 'Seaview Queen',
+                            'triple': 'Seaview Triple Room',
+                            'standard': 'Standard Triple Room',
+                            'family': 'Standard Family Room',
+                            'superior': 'Superior Seaview Room',
+                            'seaview-family': 'Seaview Family Room'
+                        };
+                        
+                        for (let i = 0; i < roomSelect.options.length; i++) {
+                            if (roomSelect.options[i].value === roomType) {
+                                roomSelect.selectedIndex = i;
+                                break;
+                            }
+                        }
+                    }
+                    
+                    bookingModal.style.display = 'flex';
+                    document.body.style.overflow = 'hidden';
+                });
+            });
+            
+            // Close modal
+            modalClose.addEventListener('click', function() {
+                bookingModal.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            });
+            
+            // Close modal when clicking outside
+            window.addEventListener('click', function(e) {
+                if (e.target === bookingModal) {
+                    bookingModal.style.display = 'none';
+                    document.body.style.overflow = 'auto';
+                }
+            });
+            
+            // Handle booking form submission
+            document.getElementById('booking-form').addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Get form values
+                const checkIn = document.getElementById('check-in').value;
+                const checkOut = document.getElementById('check-out').value;
+                const guests = document.getElementById('guests').value;
+                const roomType = document.getElementById('room-type').value;
+                const name = document.getElementById('name').value;
+                
+                // In a real application, you would send this data to a server
+                // For now, show a confirmation message
+                const roomNames = {
+                    'queen': 'Standard Queen Room',
+                    'seaview': 'Seaview Queen',
+                    'triple': 'Seaview Triple Room',
+                    'standard': 'Standard Triple Room',
+                    'family': 'Standard Family Room',
+                    'superior': 'Superior Seaview Room',
+                    'seaview-family': 'Seaview Family Room'
+                };
+                
+                alert(`Thank you ${name}! Your reservation request for the ${roomNames[roomType]} for ${guests} guest(s) from ${checkIn} to ${checkOut} has been received. Our team will contact you within 24 hours to confirm your booking.`);
+                
+                // Update cart count
+                const cartCount = document.querySelector('.cart-count');
+                let count = parseInt(cartCount.textContent);
+                cartCount.textContent = count + 1;
+                cartCount.style.backgroundColor = '#333333';
+                
+                // Reset form and close modal
+                this.reset();
+                bookingModal.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            });
+            
+            // Set minimum date for check-in to today
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('check-in').min = today;
+            
+            // Update min date for check-out based on check-in
+            document.getElementById('check-in').addEventListener('change', function() {
+                document.getElementById('check-out').min = this.value;
+            });
+            
+            // Add fade-in animations on scroll
+            const fadeElements = document.querySelectorAll('.fade-in');
+            
+            const fadeInOnScroll = function() {
+                fadeElements.forEach(element => {
+                    const elementTop = element.getBoundingClientRect().top;
+                    const elementVisible = 150;
+                    
+                    if (elementTop < window.innerHeight - elementVisible) {
+                        element.style.opacity = "1";
+                        element.style.transform = "translateY(0)";
+                    }
+                });
+            };
+            
+            // Set initial state for fade elements
+            fadeElements.forEach(element => {
+                element.style.opacity = "0";
+                element.style.transform = "translateY(30px)";
+                element.style.transition = "opacity 0.8s ease, transform 0.8s ease";
+            });
+            
+            // Run on load and scroll
+            window.addEventListener('load', fadeInOnScroll);
+            window.addEventListener('scroll', fadeInOnScroll);
+            
+            // Make FAQ items interactive
+            document.querySelectorAll('.faq-list li').forEach(item => {
+                item.addEventListener('click', function() {
+                    this.style.backgroundColor = '#f8f8f8';
+                    setTimeout(() => {
+                        this.style.backgroundColor = 'transparent';
+                    }, 300);
+                });
+            });
+            
+            // Handle logo image loading errors
+            function handleImageError(img) {
+                console.log('Logo image failed to load, using fallback');
+                // Create a fallback logo
+                const parent = img.parentElement;
+                const fallback = document.createElement('div');
+                fallback.className = 'logo-fallback';
+                fallback.textContent = 'CHALET KT';
+                fallback.style.height = '70px';
+                fallback.style.width = '70px';
+                
+                // Replace the image with fallback
+                parent.replaceChild(fallback, img);
+            }
+            
+            // Set current year in copyright
+            const copyrightElement = document.querySelector('.copyright p');
+            if (copyrightElement) {
+                copyrightElement.innerHTML = copyrightElement.innerHTML.replace('2023', new Date().getFullYear());
+            }
+            
+            // Close mobile menu when clicking a link
+            document.querySelectorAll('nav a').forEach(link => {
+                link.addEventListener('click', function() {
+                    if (window.innerWidth <= 992) {
+                        mainNav.classList.remove('active');
+                        menuToggle.innerHTML = '<i class="fas fa-bars"></i>';
+                        
+                        // Close any open dropdowns
+                        document.querySelectorAll('.dropdown-menu').forEach(menu => {
+                            menu.classList.remove('active');
+                        });
+                    }
+                });
+            });
+            
+            // Smooth scrolling for anchor links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    const href = this.getAttribute('href');
+                    if (href === '#') return;
+                    
+                    e.preventDefault();
+                    const targetElement = document.querySelector(href);
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 100,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+            
+            // Prevent form submission for newsletter
+            document.querySelector('.newsletter-input button').addEventListener('click', function(e) {
+                e.preventDefault();
+                const emailInput = document.querySelector('.newsletter-input input');
+                if (emailInput.value) {
+                    alert(`Thank you for subscribing with email: ${emailInput.value}`);
+                    emailInput.value = '';
+                }
+            });
+            
+            // Handle image loading errors for room images
+            function handleRoomImageError(img, roomType, slideNumber) {
+                console.log(`Image ${slideNumber} for ${roomType} failed to load`);
+                // Replace with a placeholder
+                img.src = 'https://via.placeholder.com/800x600/cccccc/666666?text=Chalet+Kurung+Tengar';
+                img.alt = `Chalet Kurung Tengor ${roomType} Room Image ${slideNumber}`;
+            }
+            
+            // Add this for any existing room images
+            document.querySelectorAll('.room-slide-image').forEach(img => {
+                img.addEventListener('error', function() {
+                    this.src = 'https://via.placeholder.com/800x600/cccccc/666666?text=Chalet+Kurung+Tengar';
+                    this.alt = 'Chalet Kurung Tengor Room Image';
+                });
+            });
+        });
+    </script>
+</body>
+</html>
